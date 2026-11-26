@@ -1,57 +1,99 @@
 # Bryan Thomas
 
-B.S. Computer Engineering, University of Cincinnati. Software engineer open to full-time roles.
+**B.S. Computer Engineering, University of Cincinnati** · Software engineer building full-stack TypeScript systems, developer tools, and interactive visualizations. Open to full-time roles.
 
-[bryanthomas.site](https://bryanthomas.site) · [LinkedIn](https://www.linkedin.com/in/bryanthomas543/) · [thoma3ba@mail.uc.edu](mailto:thoma3ba@mail.uc.edu)
+<p>
+  <a href="https://bryanthomas.site"><img src="https://img.shields.io/badge/Portfolio-bryanthomas.site-7aa2f7?style=flat-square&logo=vercel&logoColor=1a1b27" alt="Portfolio" /></a>
+  <a href="https://www.linkedin.com/in/bryanthomas543/"><img src="https://img.shields.io/badge/LinkedIn-bryanthomas543-1a1b27?style=flat-square&logo=linkedin&logoColor=c0caf5" alt="LinkedIn" /></a>
+  <a href="mailto:thoma3ba@mail.uc.edu"><img src="https://img.shields.io/badge/Email-thoma3ba%40mail.uc.edu-1a1b27?style=flat-square&logo=gmail&logoColor=c0caf5" alt="Email" /></a>
+</p>
+
+```text
+bryan@cincinnati ~  focus: full-stack systems · deterministic UIs · developer tooling · RF/SDR
+```
 
 ---
 
-## Projects
+## Selected Work
 
-### [Vault Ledger](https://github.com/bryanthomaas/Vault-Ledger)
-Personal finance platform built around an immutable double-entry accounting ledger, automated savings rules, monthly budgets, and 6-month cash flow forecasting.
+<table>
+  <tr>
+    <td width="46%" valign="top">
+      <a href="https://github.com/bryanthomaas/Vault-Ledger">
+        <img src="https://raw.githubusercontent.com/bryanthomaas/Vault-Ledger/main/screenshots/dashboard-screen.png" alt="Vault Ledger Dashboard" width="100%" />
+      </a>
+    </td>
+    <td width="54%" valign="top">
+      <h3><a href="https://github.com/bryanthomaas/Vault-Ledger">Vault Ledger</a></h3>
+      <p>Personal finance platform backed by an immutable double-entry accounting ledger, automated transfer rules, monthly budgets, and 6-month cash flow projections.</p>
+      <ul>
+        <li><strong>Zero-sum integer ledger:</strong> Stores debit/credit postings in signed integer cents (<code>bigint</code> in PostgreSQL) where <code>sum(amountCents) === 0</code>, deriving balances from history instead of mutable columns.</li>
+        <li><strong>Outbox & forecasting:</strong> Transactional outbox worker runs idempotent Round-Up, Percent-of-Income, and Balance Sweep rules, detects recurring intervals, and simulates 1,000 paths for <code>p10</code>/<code>p50</code>/<code>p90</code> net worth bands.</li>
+      </ul>
+      <p><code>TypeScript</code> <code>Fastify 5</code> <code>PostgreSQL 17</code> <code>Drizzle ORM</code> <code>pg-boss</code> <code>Expo Router</code> <code>Playwright</code></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="46%" valign="top">
+      <a href="https://github.com/bryanthomaas/Algo-Visualizer">
+        <img src="https://raw.githubusercontent.com/bryanthomaas/Algo-Visualizer/main/docs/screenshots/pathfinder.png" alt="AlgoVision 2.0 Pathfinder" width="100%" />
+      </a>
+    </td>
+    <td width="54%" valign="top">
+      <h3><a href="https://github.com/bryanthomaas/Algo-Visualizer">AlgoVision 2.0</a></h3>
+      <p>Deterministic 60fps visualizer for pathfinding, sorting, minimum spanning trees, and binary search trees.</p>
+      <ul>
+        <li><strong>Snapshot engine:</strong> Algorithms run synchronously once and emit immutable snapshots using row-level structural sharing (<code>snapshotHelper.ts</code>), enabling instant backward stepping, timeline scrubbing, and synced pseudocode without deep-cloning the grid.</li>
+        <li><strong>Coverage:</strong> 8 pathfinding algorithms on a 20×20 weighted isometric grid with 4 connectivity-verified maze generators and live Dijkstra benchmarking; 5 sorting algorithms; Kruskal/Prim MST, BST traversals, and optional Web Audio synthesis.</li>
+      </ul>
+      <p><code>React 19</code> <code>TypeScript</code> <code>Tailwind CSS v4</code> <code>Vite 8</code> <code>Framer Motion</code> <code>Oxlint</code></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="46%" valign="top">
+      <a href="https://github.com/bryanthomaas/Auto-Documenter">
+        <img src="https://raw.githubusercontent.com/bryanthomaas/Auto-Documenter/main/docs/assets/workspace-architecture.png" alt="Auto-Documenter Architecture Workspace" width="100%" />
+      </a>
+    </td>
+    <td width="54%" valign="top">
+      <h3><a href="https://github.com/bryanthomaas/Auto-Documenter">Auto-Documenter</a></h3>
+      <p>Repository documentation generator that turns any public GitHub URL into interactive Mermaid architecture diagrams, module breakdowns, and downloadable Markdown bundles.</p>
+      <ul>
+        <li><strong>Keyless & Gemini modes:</strong> Without an API key, clones locally and parses manifest files (<code>package.json</code>, <code>requirements.txt</code>, <code>pyproject.toml</code>, <code>go.mod</code>, <code>Cargo.toml</code>) into a dependency graph; with a Gemini key, synthesizes full module docs (<code>gemini-3.8-flash</code> with <code>gemini-3.5-flash-lite</code> fallback).</li>
+        <li><strong>Workspace:</strong> Streams job progress over Server-Sent Events (SSE) with <code>Ctrl+K</code> full-text search, pan/zoom diagrams, and <code>.zip</code> export.</li>
+      </ul>
+      <p><code>Python</code> <code>FastAPI</code> <code>Google GenAI SDK</code> <code>SSE</code> <code>AWS S3</code> <code>React</code> <code>Mermaid.js</code> <code>Docker</code></p>
+    </td>
+  </tr>
+</table>
 
-- **Ledger core:** Stores every transaction as balanced debit/credit postings in integer cents (`bigint` in PostgreSQL) where `sum(postings.amountCents) === 0`, deriving balances from posting history instead of mutable balance columns.
-- **Automation & forecasting:** Transactional outbox worker runs idempotent transfer rules (Round-Up, Percent-of-Income, Balance Sweep), detects recurring charge intervals, and runs 1,000 simulation paths to project `p10` / `p50` / `p90` net worth bands.
-- **Stack:** TypeScript, Fastify 5, PostgreSQL 17, Drizzle ORM, pg-boss, Zod, Argon2id, Expo Router, React Native Web, TanStack Query, Zustand, Vitest, Playwright, Docker Compose.
+### More Work
 
-### [Auto-Documenter](https://github.com/bryanthomaas/Auto-Documenter)
-Web app that takes a public GitHub repository URL and generates module documentation, interactive Mermaid architecture diagrams, and downloadable Markdown `.zip` bundles.
-
-- **Two analysis modes:** Works without an API key by cloning the repo locally and parsing manifest files (`package.json`, `requirements.txt`, `pyproject.toml`, `go.mod`, `Cargo.toml`) into a structural preview and dependency graph; with a Gemini API key, synthesizes full module internals and API references (`gemini-3.8-flash` with fallback to `gemini-3.5-flash-lite`).
-- **Workspace:** Streams progress over Server-Sent Events (SSE), supports `Ctrl+K` full-text search across generated docs, and includes a pan/zoom Mermaid viewer.
-- **Stack:** Python, FastAPI, GitPython, Google GenAI SDK, SSE, AWS S3 (`boto3`), React 18, Vite, Tailwind CSS, Mermaid.js, GSAP, Docker Compose.
-
-### [AlgoVision 2.0](https://github.com/bryanthomaas/Algo-Visualizer)
-Browser-based visualizer for pathfinding, sorting, graph, and binary search tree algorithms.
-
-- **Deterministic playback:** Algorithms execute synchronously once and emit immutable snapshots using row-level structural sharing (`snapshotHelper.ts`), allowing 60fps `requestAnimationFrame` playback, backward stepping, timeline scrubbing, and synced pseudocode highlighting without deep-cloning the grid.
-- **Coverage:** 8 pathfinding algorithms on a 20×20 weighted isometric grid (walls, `5×` swamps, `10×` mountains) with 4 connectivity-verified maze generators and live Dijkstra optimality benchmarking; 5 sorting algorithms; Kruskal's/Prim's MST, Dijkstra, and BST traversals with live heap/DSU state and optional Web Audio API synthesis.
-- **Stack:** React 19, TypeScript, Tailwind CSS v4, Vite 8, Framer Motion, Oxlint.
-
-### [Portfolio Website](https://github.com/bryanthomaas/portfolio-website) — [bryanthomas.site](https://bryanthomas.site)
-Personal engineering portfolio with an embedded interactive 3D pathfinding sandbox, project breakdowns, and a procedural canvas ASCII sky background (`ascii-magic-art`).
-
-- **Stack:** React 19, TypeScript, Vite 6, GSAP (`ScrollTrigger`, `Flip`), Lenis, Vercel Analytics.
-
-### [ToF Distance Measurement](https://github.com/bryanthomaas/Wearable-Strain-Sensor)
-Senior design RF Time-of-Flight (ToF) research repository and hardware post-mortem investigating nanosecond-scale spatial positioning between a LimeSDR base station and a passive wearable antenna.
-
-- **Findings:** Documents two physical constraints that blocked short-range ToF: half-duplex TX→RX PLL/USB switching latency (microseconds to milliseconds vs ~6.67 ns round-trip at 1 m) and human-body dielectric detuning of the wearable antenna.
-- **Stack:** Python, NumPy, SoapySDR, LimeSDR.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h4><a href="https://github.com/bryanthomaas/portfolio-website">Portfolio Website</a> · <a href="https://bryanthomas.site">Live Site ↗</a></h4>
+      <p>Personal engineering site featuring an embedded 3D pathfinding sandbox, filterable project deep-dives, and a procedural canvas ASCII sky background (<code>ascii-magic-art</code>).</p>
+      <p><code>React 19</code> <code>TypeScript</code> <code>Vite 6</code> <code>GSAP</code> <code>Lenis</code> <code>Vercel</code></p>
+    </td>
+    <td width="50%" valign="top">
+      <h4><a href="https://github.com/bryanthomaas/Wearable-Strain-Sensor">ToF Distance Measurement (Post-Mortem)</a></h4>
+      <p>Senior design RF Time-of-Flight research with LimeSDR and a passive wearable antenna. Documents two physical bottlenecks: half-duplex TX→RX switching latency (µs–ms vs ~6.67 ns round-trip at 1 m) and human-body dielectric antenna detuning.</p>
+      <p><code>Python</code> <code>NumPy</code> <code>SoapySDR</code> <code>LimeSDR</code></p>
+    </td>
+  </tr>
+</table>
 
 ---
 
 ## Technical Stack
 
-Technologies used across the repositories above:
-
-| Area | Stack |
+| Area | Technologies |
 | :--- | :--- |
-| **Languages** | TypeScript, Python, JavaScript, SQL |
-| **Frontend & Mobile** | React 19, React Native, Expo Router, Vite, Tailwind CSS, TanStack Query, Zustand, Framer Motion, GSAP |
-| **Backend & Data** | Fastify, FastAPI, Node.js, PostgreSQL, Drizzle ORM, pg-boss, Zod, Pydantic, Server-Sent Events |
-| **AI, Cloud & Testing** | Google GenAI SDK, Docker Compose, AWS S3, Vercel, Playwright, Vitest, Oxlint, NumPy, SoapySDR |
+| **Languages** | ![TypeScript](https://img.shields.io/badge/TypeScript-1a1b27?style=flat-square&logo=typescript&logoColor=7aa2f7) ![Python](https://img.shields.io/badge/Python-1a1b27?style=flat-square&logo=python&logoColor=c0caf5) ![JavaScript](https://img.shields.io/badge/JavaScript-1a1b27?style=flat-square&logo=javascript&logoColor=c0caf5) ![SQL](https://img.shields.io/badge/SQL-1a1b27?style=flat-square&logo=postgresql&logoColor=c0caf5) |
+| **Frontend & Mobile** | ![React 19](https://img.shields.io/badge/React_19-1a1b27?style=flat-square&logo=react&logoColor=7dcfff) ![React Native](https://img.shields.io/badge/React_Native-1a1b27?style=flat-square&logo=react&logoColor=c0caf5) ![Expo Router](https://img.shields.io/badge/Expo_Router-1a1b27?style=flat-square&logo=expo&logoColor=c0caf5) ![Vite](https://img.shields.io/badge/Vite-1a1b27?style=flat-square&logo=vite&logoColor=c0caf5) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-1a1b27?style=flat-square&logo=tailwindcss&logoColor=c0caf5) ![TanStack Query](https://img.shields.io/badge/TanStack_Query-1a1b27?style=flat-square&logo=reactquery&logoColor=c0caf5) ![Zustand](https://img.shields.io/badge/Zustand-1a1b27?style=flat-square&logoColor=c0caf5) ![GSAP](https://img.shields.io/badge/GSAP-1a1b27?style=flat-square&logo=greensock&logoColor=c0caf5) ![Framer Motion](https://img.shields.io/badge/Framer_Motion-1a1b27?style=flat-square&logo=framer&logoColor=c0caf5) |
+| **Backend & Data** | ![Fastify](https://img.shields.io/badge/Fastify-1a1b27?style=flat-square&logo=fastify&logoColor=c0caf5) ![FastAPI](https://img.shields.io/badge/FastAPI-1a1b27?style=flat-square&logo=fastapi&logoColor=c0caf5) ![Node.js](https://img.shields.io/badge/Node.js-1a1b27?style=flat-square&logo=nodedotjs&logoColor=c0caf5) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-1a1b27?style=flat-square&logo=postgresql&logoColor=7aa2f7) ![Drizzle ORM](https://img.shields.io/badge/Drizzle_ORM-1a1b27?style=flat-square&logo=drizzle&logoColor=c0caf5) ![pg-boss](https://img.shields.io/badge/pg--boss-1a1b27?style=flat-square&logoColor=c0caf5) ![Zod](https://img.shields.io/badge/Zod-1a1b27?style=flat-square&logo=zod&logoColor=c0caf5) ![Pydantic](https://img.shields.io/badge/Pydantic-1a1b27?style=flat-square&logo=pydantic&logoColor=c0caf5) |
+| **AI, Cloud & Testing** | ![Google GenAI](https://img.shields.io/badge/Google_GenAI-1a1b27?style=flat-square&logo=googlegemini&logoColor=7aa2f7) ![Docker](https://img.shields.io/badge/Docker-1a1b27?style=flat-square&logo=docker&logoColor=c0caf5) ![AWS S3](https://img.shields.io/badge/AWS_S3-1a1b27?style=flat-square&logo=amazonwebservices&logoColor=c0caf5) ![Vercel](https://img.shields.io/badge/Vercel-1a1b27?style=flat-square&logo=vercel&logoColor=c0caf5) ![Playwright](https://img.shields.io/badge/Playwright-1a1b27?style=flat-square&logo=playwright&logoColor=c0caf5) ![Vitest](https://img.shields.io/badge/Vitest-1a1b27?style=flat-square&logo=vitest&logoColor=c0caf5) ![Mermaid](https://img.shields.io/badge/Mermaid.js-1a1b27?style=flat-square&logo=mermaid&logoColor=c0caf5) ![NumPy](https://img.shields.io/badge/NumPy-1a1b27?style=flat-square&logo=numpy&logoColor=c0caf5) |
 
 ---
 
