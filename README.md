@@ -8,9 +8,7 @@
   <a href="mailto:thoma3ba@mail.uc.edu"><img src="https://img.shields.io/badge/Email-thoma3ba%40mail.uc.edu-1a1b27?style=flat-square&logo=gmail&logoColor=c0caf5" alt="Email" /></a>
 </p>
 
-```text
-bryan@cincinnati ~  focus: full-stack systems · deterministic UIs · developer tooling · RF/SDR
-```
+> For interactive demos, architecture deep-dives, and experience details, visit **[bryanthomas.site](https://bryanthomas.site)**.
 
 ---
 
