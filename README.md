@@ -5,7 +5,7 @@
 <p>
   <a href="https://bryanthomas.site"><img src="https://img.shields.io/badge/Portfolio-bryanthomas.site-7aa2f7?style=flat-square&logo=vercel&logoColor=1a1b27" alt="Portfolio" /></a>
   <a href="https://www.linkedin.com/in/bryanthomas543/"><img src="https://img.shields.io/badge/LinkedIn-bryanthomas543-1a1b27?style=flat-square&logo=linkedin&logoColor=c0caf5" alt="LinkedIn" /></a>
-  <a href="mailto:thoma3ba@mail.uc.edu"><img src="https://img.shields.io/badge/Email-thoma3ba%40mail.uc.edu-1a1b27?style=flat-square&logo=gmail&logoColor=c0caf5" alt="Email" /></a>
+  <a href="mailto:bryanthomas0033@gmail.com"><img src="https://img.shields.io/badge/Email-thoma3ba%40mail.uc.edu-1a1b27?style=flat-square&logo=gmail&logoColor=c0caf5" alt="Email" /></a>
 </p>
 
 > For interactive demos, architecture deep-dives, and experience details, visit **[bryanthomas.site](https://bryanthomas.site)**.
