@@ -118,8 +118,8 @@
 ## GitHub Activity
 
 <p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=bryanthomaas&show_icons=true&theme=tokyonight&hide_border=true&bg_color=1a1b27" alt="GitHub Stats" />
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=bryanthomaas&layout=compact&theme=tokyonight&hide_border=true&bg_color=1a1b27" alt="Top Languages" />
+  <img height="170" src="https://github-readme-stats-fast.vercel.app/api?username=bryanthomaas&show_icons=true&theme=tokyonight&hide_border=true&bg_color=1a1b27" alt="GitHub Stats" />
+  <img height="170" src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=bryanthomaas&layout=compact&theme=tokyonight&hide_border=true&bg_color=1a1b27" alt="Top Languages" />
 </p>
 
 <p align="center">
@@ -127,5 +127,5 @@
 </p>
 
 <p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=bryanthomaas&theme=tokyo-night&bg_color=1a1b27&color=7aa2f7&line=7dcfff&point=bb9af7&area=true&hide_border=true" alt="GitHub Activity Graph" width="98%" />
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=bryanthomaas&theme=tokyonight" alt="GitHub Activity Graph" width="92%" />
 </p>
